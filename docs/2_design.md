@@ -72,11 +72,11 @@ C4Container
     %% Третій ряд: межа системи з 3 контейнерами
     System_Boundary(pcg_boundary, "Система кінематичної PCG та DDA (.NET 8.0 / Godot 4.3+)") {
 
-        Container(runtime_host, "Godot Runtime Integration Host", "C## / .NET 8.0 + GodotSharp v4.3+", "Виконуваний модуль у процесі гри. Об'єднує Integration.Godot, ядро (Core.Kinematics, Core.PCG, Core.DDA), Watchdog (≤15 мс), кеші та адаптери інфраструктури.")
+        Container(runtime_host, "Godot Runtime Integration Host", "C# / .NET 8.0 + GodotSharp v4.3+", "Виконуваний модуль у процесі гри. Об'єднує Integration.Godot, ядро (Core.Kinematics, Core.PCG, Core.DDA), Watchdog (≤15 мс), кеші та адаптери інфраструктури.")
 
-        Container(editor_plugin, "Godot Editor & Visualization Plugin", "C## / Godot EditorPlugin", "Окремий процес у Godot Editor. Custom Resource інспектор для профілів, валідація (JSON Schema 2020-12) та візуалізація парабол ≤16.6 мс (SRS-FUN-12..13).")
+        Container(editor_plugin, "Godot Editor & Visualization Plugin", "C# / Godot EditorPlugin", "Окремий процес у Godot Editor. Custom Resource інспектор для профілів, валідація (JSON Schema 2020-12) та візуалізація парабол ≤16.6 мс (SRS-FUN-12..13).")
 
-        Container(qa_cli, "Headless Verification & Benchmark CLI", "C## / .NET 8.0 Console, NUnit", "Окремий консольний процес. Пакетна генерація (≥500 сегм./с), перевірка графів досяжності, SHA-256 детермінізму та алокацій (SRS-FUN-14..15).")
+        Container(qa_cli, "Headless Verification & Benchmark CLI", "C# / .NET 8.0 Console, NUnit", "Окремий консольний процес. Пакетна генерація (≥500 сегм./с), перевірка графів досяжності, SHA-256 детермінізму та алокацій (SRS-FUN-14..15).")
     }
 
     %% Четвертий ряд (внизу): файлова система під контейнерами
@@ -114,9 +114,9 @@ C4Container
 
 | **Контейнер** | **Стек та середовище виконання** | **Зона відповідальності та трасування SRS** |
 | --- | --- | --- |
-| **Godot Runtime Integration Host** | `C## / .NET 8.0`, `GodotSharp v4.3+` (In-Process усередині клієнта гри) | Основний runtime-контейнер. Інкапсулює ізольоване математичне ядро (`Core.Kinematics`, `Core.PCG`, `Core.DDA` — 0 посилань на `GodotSharp`), шар інтеграції (`Integration.Godot`), буфери `Lookahead Cache` / `Fallback Cache`, таймер переривання `Watchdog` ($\le 15.0\text{ мс}$) та інфраструктурні адаптери (`ConfigValidator`, `Storage`, `Diagnostics`). Забезпечує `Zero-Allocation` у ядрі та квантовану інстанціацію (SRS-FUN-1..11, SRS-NFR-PERF-1..3, SRS-NFR-INFR-2..3). |
-| **Godot Editor & Visualization Plugin** | `C## / Godot EditorPlugin` (окремий процес `Godot Editor`) | Контейнер середовища розробки. Реалізує інспектор `Custom Resource` для редагування `KinematicProfile` і `DifficultyCurve`, виконує попередню валідацію конфігурацій за `JSON Schema Draft 2020-12` та викликає `Core.Kinematics` для рендерингу зон досяжності в реальному часі із затримкою $\le 16.6\text{ мс}$ (SRS-FUN-12, SRS-FUN-13, SRS-NFR-DC-2). |
-| **Headless Verification & Benchmark CLI** | `C## / .NET 8.0 Console`, `NUnit`, `BenchmarkDotNet` (автономний процес ОС) | Автономний консольний контейнер без графічної підсистеми. Виконує пакетну генерацію ($\ge 500\text{ сегм./с}$ на 4 vCPU), валідацію зв'язності графів `ReachabilityGraph`, перевірку побітового збігу SHA-256 хешів між ОС та профілювання алокацій пам'яті в CI (SRS-FUN-14, SRS-FUN-15, SRS-NFR-PERF-4, SRS-NFR-INFR-1). |
+| **Godot Runtime Integration Host** | `C# / .NET 8.0`, `GodotSharp v4.3+` (In-Process усередині клієнта гри) | Основний runtime-контейнер. Інкапсулює ізольоване математичне ядро (`Core.Kinematics`, `Core.PCG`, `Core.DDA` — 0 посилань на `GodotSharp`), шар інтеграції (`Integration.Godot`), буфери `Lookahead Cache` / `Fallback Cache`, таймер переривання `Watchdog` ($\le 15.0\text{ мс}$) та інфраструктурні адаптери (`ConfigValidator`, `Storage`, `Diagnostics`). Забезпечує `Zero-Allocation` у ядрі та квантовану інстанціацію (SRS-FUN-1..11, SRS-NFR-PERF-1..3, SRS-NFR-INFR-2..3). |
+| **Godot Editor & Visualization Plugin** | `C# / Godot EditorPlugin` (окремий процес `Godot Editor`) | Контейнер середовища розробки. Реалізує інспектор `Custom Resource` для редагування `KinematicProfile` і `DifficultyCurve`, виконує попередню валідацію конфігурацій за `JSON Schema Draft 2020-12` та викликає `Core.Kinematics` для рендерингу зон досяжності в реальному часі із затримкою $\le 16.6\text{ мс}$ (SRS-FUN-12, SRS-FUN-13, SRS-NFR-DC-2). |
+| **Headless Verification & Benchmark CLI** | `C# / .NET 8.0 Console`, `NUnit`, `BenchmarkDotNet` (автономний процес ОС) | Автономний консольний контейнер без графічної підсистеми. Виконує пакетну генерацію ($\ge 500\text{ сегм./с}$ на 4 vCPU), валідацію зв'язності графів `ReachabilityGraph`, перевірку побітового збігу SHA-256 хешів між ОС та профілювання алокацій пам'яті в CI (SRS-FUN-14, SRS-FUN-15, SRS-NFR-PERF-4, SRS-NFR-INFR-1). |
 
 #### Протоколи та канали взаємодії (Level 2)
 
@@ -147,14 +147,14 @@ flowchart TB
     local_fs[("<b>Локальна ФС</b><br/><i>[External Storage: user://, res://]</i><br/>JSON-конфіги, Fallback Cache, логи")]:::ext
 
     %% Контейнер
-    subgraph runtime_host ["Godot Runtime Integration Host [Container: C## / .NET 8.0]"]
+    subgraph runtime_host ["Godot Runtime Integration Host [Container: C# / .NET 8.0]"]
         direction TB
 
         %% ШАР 1
         subgraph layer_integration ["Layer 1: Integration.Godot (Adapters & Fault Boundary)"]
             direction LR
-            fault_bridge["<b>Godot Bridge & Fault Boundary</b><br/><i>[C## / Node]</i><br/>Вхід 120 Гц, фільтр NaN/Inf,<br/>перехоплення винятків"]:::comp
-            quantized_instantiator["<b>Quantized Scene Instantiator</b><br/><i>[C## / TileMapLayer]</i><br/>Квантована побудова (K ≤ 5 кадрів,<br/>≤ 1.2 мс/кадр)"]:::comp
+            fault_bridge["<b>Godot Bridge & Fault Boundary</b><br/><i>[C# / Node]</i><br/>Вхід 120 Гц, фільтр NaN/Inf,<br/>перехоплення винятків"]:::comp
+            quantized_instantiator["<b>Quantized Scene Instantiator</b><br/><i>[C# / TileMapLayer]</i><br/>Квантована побудова (K ≤ 5 кадрів,<br/>≤ 1.2 мс/кадр)"]:::comp
         end
 
         %% ШАР 2
@@ -163,27 +163,27 @@ flowchart TB
 
             subgraph infra_runtime ["Оркестрація та пам'ять"]
                 direction LR
-                orchestrator["<b>Generation Orchestrator</b><br/><i>[C## / Task, Watchdog]</i><br/>Координація N+R (≤ 15 мс),<br/>залежність від портів (DIP)"]:::comp
-                telemetry_buffer["<b>Telemetry Ring Buffer</b><br/><i>[C## / Lock-Free SPSC]</i><br/>3600 кадрів у RAM (0 B alloc),<br/>потокобезпечний зріз"]:::comp
-                lookahead_cache["<b>Lookahead Cache</b><br/><i>[C## / ConcurrentQueue]</i><br/>Черга готових сегментів N+R<br/>(ArrayPool / ReadOnlyMemory)"]:::comp
-                binary_codec["<b>Binary Codec & Verifier</b><br/><i>[C## / CRC32, Span]</i><br/>Серіалізація Little-Endian,<br/>перевірка Magic Bytes і CRC32"]:::comp
+                orchestrator["<b>Generation Orchestrator</b><br/><i>[C# / Task, Watchdog]</i><br/>Координація N+R (≤ 15 мс),<br/>залежність від портів (DIP)"]:::comp
+                telemetry_buffer["<b>Telemetry Ring Buffer</b><br/><i>[C# / Lock-Free SPSC]</i><br/>3600 кадрів у RAM (0 B alloc),<br/>потокобезпечний зріз"]:::comp
+                lookahead_cache["<b>Lookahead Cache</b><br/><i>[C# / ConcurrentQueue]</i><br/>Черга готових сегментів N+R<br/>(ArrayPool / ReadOnlyMemory)"]:::comp
+                binary_codec["<b>Binary Codec & Verifier</b><br/><i>[C# / CRC32, Span]</i><br/>Серіалізація Little-Endian,<br/>перевірка Magic Bytes і CRC32"]:::comp
             end
 
             subgraph infra_io ["Конфігурація, резервування, метрики та I/O"]
                 direction LR
-                config_validator["<b>Config Schema Validator</b><br/><i>[C## / JsonSchema.Net]</i><br/>Draft 2020-12 (MaxDepth ≤ 16,<br/>g > 0) або еталонний профіль"]:::comp
-                fallback_provider["<b>Fallback Template Provider</b><br/><i>[C## / Read-Only Store]</i><br/>Резервні бінарні шаблони<br/>при таймауті або збої"]:::comp
-                diagnostics_logger["<b>SLA Metrics & PII-Free Logger</b><br/><i>[C## / Scrubber]</i><br/>Метрики SLA, видалення PII,<br/>формування логів"]:::comp
-                sandbox_fs["<b>Sandboxed File Access</b><br/><i>[C## / Path Validator]</i><br/>Ізоляція user:// та res://,<br/>захист від Path Traversal"]:::comp
+                config_validator["<b>Config Schema Validator</b><br/><i>[C# / JsonSchema.Net]</i><br/>Draft 2020-12 (MaxDepth ≤ 16,<br/>g > 0) або еталонний профіль"]:::comp
+                fallback_provider["<b>Fallback Template Provider</b><br/><i>[C# / Read-Only Store]</i><br/>Резервні бінарні шаблони<br/>при таймауті або збої"]:::comp
+                diagnostics_logger["<b>SLA Metrics & PII-Free Logger</b><br/><i>[C# / Scrubber]</i><br/>Метрики SLA, видалення PII,<br/>формування логів"]:::comp
+                sandbox_fs["<b>Sandboxed File Access</b><br/><i>[C# / Path Validator]</i><br/>Ізоляція user:// та res://,<br/>захист від Path Traversal"]:::comp
             end
         end
 
         %% ШАР 3
         subgraph layer_core ["Layer 3: Pure Domain Core (.NET 8.0, 0 залежностей від GodotSharp)"]
             direction LR
-            core_kinematics["<b>Core.Kinematics Engine</b><br/><i>[C## / Q32.32 Fixed-Point]</i><br/>Semi-Implicit Euler (120 Гц),<br/>ReachabilityGraph, еталони"]:::core
-            core_pcg["<b>Core.PCG Synthesizer</b><br/><i>[C## / Pure Logic]</i><br/>Синтез LevelGrid (100×50),<br/>перешкоди та чекпоінти"]:::core
-            core_dda["<b>Core.DDA & Clamper</b><br/><i>[C## / Pure Logic]</i><br/>TrajectoryRMSE, адаптація Seed<br/>(≥ 150 мс, ≤ 5 дій/с)"]:::core
+            core_kinematics["<b>Core.Kinematics Engine</b><br/><i>[C# / Q32.32 Fixed-Point]</i><br/>Semi-Implicit Euler (120 Гц),<br/>ReachabilityGraph, еталони"]:::core
+            core_pcg["<b>Core.PCG Synthesizer</b><br/><i>[C# / Pure Logic]</i><br/>Синтез LevelGrid (100×50),<br/>перешкоди та чекпоінти"]:::core
+            core_dda["<b>Core.DDA & Clamper</b><br/><i>[C# / Pure Logic]</i><br/>TrajectoryRMSE, адаптація Seed<br/>(≥ 150 мс, ≤ 5 дій/с)"]:::core
         end
     end
 
@@ -226,29 +226,29 @@ flowchart TB
 
 | **Компонент** | **Технологічний стек** | **Роль та зона відповідальності** | **Протокол взаємодії та контракти** |
 | --- | --- | --- | --- |
-| **Godot Bridge & Fault Boundary** | C## / .NET 8.0, Godot.Node, GodotSharp 4.3+ | Єдина точка входу фізичного циклу _PhysicsProcess (120 Гц, Δt = 1/120 с). Виконує санітизацію вхідних векторів (відсіювання NaN/Infinity), перехоплює необроблені винятки C# (Fault Boundary) для захисту нативного рушія, фіксує перетин межі сегмента N та ініціює інстанціацію сегмента N + 1. | Вхід: P/Invoke / Godot API від Godot 2D Runtime. Вихід: Lock-Free запис кадру в Telemetry Ring Buffer; асинхронна подія (Async Event) у Generation Orchestrator; TryDequeue із Lookahead Cache; передача ReadOnlyMemory у Quantized Scene Instantiator; відправка подій збоїв у SLA Metrics & PII-Free Logger. |
-| **Quantized Scene Instantiator** | C## / TileMapLayer, CollisionPolygon2D | Забезпечує розтягнуту в часі (квантовану) побудову ігрової геометрії без просідань FPS. Дотримується жорсткого бюджету: K ≤ 5 кадрів на сегмент, ≤ 1.2 мс/кадр. Після завершення інстанціації повертає орендований буфер пам'яті. | Вхід: ReadOnlyMemory від Godot Bridge & Fault Boundary. Вихід: синхронний виклик Binary Codec & Verifier для валідації CRC32 та декодування; виклики Godot API (SetCell, генерація полігонів) у Godot 2D Runtime. |
+| **Godot Bridge & Fault Boundary** | C# / .NET 8.0, Godot.Node, GodotSharp 4.3+ | Єдина точка входу фізичного циклу _PhysicsProcess (120 Гц, Δt = 1/120 с). Виконує санітизацію вхідних векторів (відсіювання NaN/Infinity), перехоплює необроблені винятки C# (Fault Boundary) для захисту нативного рушія, фіксує перетин межі сегмента N та ініціює інстанціацію сегмента N + 1. | Вхід: P/Invoke / Godot API від Godot 2D Runtime. Вихід: Lock-Free запис кадру в Telemetry Ring Buffer; асинхронна подія (Async Event) у Generation Orchestrator; TryDequeue із Lookahead Cache; передача ReadOnlyMemory у Quantized Scene Instantiator; відправка подій збоїв у SLA Metrics & PII-Free Logger. |
+| **Quantized Scene Instantiator** | C# / TileMapLayer, CollisionPolygon2D | Забезпечує розтягнуту в часі (квантовану) побудову ігрової геометрії без просідань FPS. Дотримується жорсткого бюджету: K ≤ 5 кадрів на сегмент, ≤ 1.2 мс/кадр. Після завершення інстанціації повертає орендований буфер пам'яті. | Вхід: ReadOnlyMemory від Godot Bridge & Fault Boundary. Вихід: синхронний виклик Binary Codec & Verifier для валідації CRC32 та декодування; виклики Godot API (SetCell, генерація полігонів) у Godot 2D Runtime. |
 
 #### Layer 2: Application & Infrastructure (Ports, Memory, Security)
 
 | **Компонент** | **Технологічний стек** | **Роль та зона відповідальності** | **Протокол взаємодії та контракти** |
 | --- | --- | --- | --- |
-| **Generation Orchestrator** | C## / Task, CancellationTokenSource, DIP-порти | Координує повний фоновий пайплайн синтезу сегмента N + R із жорстким таймаутом (Watchdog ≤ 15.0 мс). Реалізує лінійну оркестрацію без циклів; при перевищенні таймауту або збої ініціює деградацію на резервний шаблон. | Вхід: асинхронний сигнал межі сегмента N від Godot Bridge & Fault Boundary. Вихід: послідовні виклики через порти IConfigPort (Config Schema Validator) → Core.DDA & Clamper → Core.Kinematics Engine → Core.PCG Synthesizer → Binary Codec & Verifier → Enqueue у Lookahead Cache; при збої — IFallbackPort (Fallback Template Provider); передача таймінгів у SLA Metrics & PII-Free Logger. |
-| **Telemetry Ring Buffer** | C## / Lock-Free SPSC, struct[] | Зберігає ковзне вікно останніх 3600 кадрів (30 с при 120 Гц) кінематичного стану гравця в RAM із циклічним перезаписом та нульовими алокаціями (0 B alloc/frame). Гарантує відсутність розриву даних між Main Thread і Background Thread. | Вхід: SPSC Write (120 Гц, Main Thread) від Godot Bridge & Fault Boundary. Вихід: потокобезпечний зріз (SPSC Snapshot) для Core.DDA & Clamper (Background Thread). |
-| **Lookahead Cache** | C## / ConcurrentQueue, ArrayPool | Потокобезпечний буфер попередньої генерації, що утримує готові до інстанціації бінарні сегменти на відстані R попереду гравця, розв'язуючи швидкість фонового синтезу та частоту фізичного циклу. | Вхід: Enqueue серіалізованого сегмента N + R від Generation Orchestrator. Вихід: неблокуючий TryDequeue сегмента N + 1 за запитом Godot Bridge & Fault Boundary. |
-| **Binary Codec & Verifier** | C## / BinaryPrimitives, Crc32, Span | Ізолює формат бінарного представлення від чистого ядра. Серіалізує LevelGrid у Little-Endian буфер із заголовком (Magic Bytes, версія, CRC32) та перевіряє цілісність і межі (Bounds Check) перед десеріалізацією. | Вхід: Encode(LevelGrid) від Generation Orchestrator; Decode & Verify(ReadOnlyMemory) від Quantized Scene Instantiator. Вихід: орендований бінарний буфер або валідована структура геометрії / виняток цілісності. |
-| **Config Schema Validator** | C## / JsonSchema.Net (Draft 2020-12) | Завантажує та валідує зовнішні KinematicProfile та GenerationSeedConfig (обмеження вкладеності MaxDepth ≤ 16, фізичні інваріанти g > 0, заборона NaN). У разі невалідності повертає зашитий еталонний профіль. | Вхід: виклик через інтерфейс IConfigPort від Generation Orchestrator. Вихід: асинхронний запит на читання JSON до Sandboxed File Access; повернення незмінного (immutable) DTO профілю. |
-| **Fallback Template Provider** | C## / Read-Only Store | Постачає заздалегідь верифіковані резервні бінарні шаблони сегментів зі стикованим вектором входу для безперервності ігрового процесу при таймауті генерації (> 15 мс). | Вхід: виклик через інтерфейс IFallbackPort від Generation Orchestrator. Вихід: асинхронне читання бінарних шаблонів через Sandboxed File Access; повернення готового ReadOnlyMemory. |
-| **SLA Metrics & PII-Free Logger** | C## / Structured Logging, Regex Scrubber | Агрегує телеметрію продуктивності (час синтезу, бюджет кадру, частота Fallback) та системні помилки. Очищує записи від потенційного PII (шляхи ОС, імена користувачів, ідентифікатори хоста) перед збереженням. | Вхід: метрики SLA від Generation Orchestrator; події перехоплених винятків від Godot Bridge & Fault Boundary. Вихід: асинхронний запис знеособлених агрегованих логів через Sandboxed File Access. |
-| **Sandboxed File Access** | C## / System.IO, Path Canonicalizer | Єдина точка доступу до файлової системи. Валідує та канонізує шляхи, обмежуючи всі операції читання/запису виключно директоріями user:// та res://, блокуючи атаки Path Traversal. | Вхід: асинхронні запити Read/Write від Config Schema Validator, Fallback Template Provider та SLA Metrics & PII-Free Logger. Вихід: ізольовані Async File I/O операції до Локальної ФС. |
+| **Generation Orchestrator** | C# / Task, CancellationTokenSource, DIP-порти | Координує повний фоновий пайплайн синтезу сегмента N + R із жорстким таймаутом (Watchdog ≤ 15.0 мс). Реалізує лінійну оркестрацію без циклів; при перевищенні таймауту або збої ініціює деградацію на резервний шаблон. | Вхід: асинхронний сигнал межі сегмента N від Godot Bridge & Fault Boundary. Вихід: послідовні виклики через порти IConfigPort (Config Schema Validator) → Core.DDA & Clamper → Core.Kinematics Engine → Core.PCG Synthesizer → Binary Codec & Verifier → Enqueue у Lookahead Cache; при збої — IFallbackPort (Fallback Template Provider); передача таймінгів у SLA Metrics & PII-Free Logger. |
+| **Telemetry Ring Buffer** | C# / Lock-Free SPSC, struct[] | Зберігає ковзне вікно останніх 3600 кадрів (30 с при 120 Гц) кінематичного стану гравця в RAM із циклічним перезаписом та нульовими алокаціями (0 B alloc/frame). Гарантує відсутність розриву даних між Main Thread і Background Thread. | Вхід: SPSC Write (120 Гц, Main Thread) від Godot Bridge & Fault Boundary. Вихід: потокобезпечний зріз (SPSC Snapshot) для Core.DDA & Clamper (Background Thread). |
+| **Lookahead Cache** | C# / ConcurrentQueue, ArrayPool | Потокобезпечний буфер попередньої генерації, що утримує готові до інстанціації бінарні сегменти на відстані R попереду гравця, розв'язуючи швидкість фонового синтезу та частоту фізичного циклу. | Вхід: Enqueue серіалізованого сегмента N + R від Generation Orchestrator. Вихід: неблокуючий TryDequeue сегмента N + 1 за запитом Godot Bridge & Fault Boundary. |
+| **Binary Codec & Verifier** | C# / BinaryPrimitives, Crc32, Span | Ізолює формат бінарного представлення від чистого ядра. Серіалізує LevelGrid у Little-Endian буфер із заголовком (Magic Bytes, версія, CRC32) та перевіряє цілісність і межі (Bounds Check) перед десеріалізацією. | Вхід: Encode(LevelGrid) від Generation Orchestrator; Decode & Verify(ReadOnlyMemory) від Quantized Scene Instantiator. Вихід: орендований бінарний буфер або валідована структура геометрії / виняток цілісності. |
+| **Config Schema Validator** | C# / JsonSchema.Net (Draft 2020-12) | Завантажує та валідує зовнішні KinematicProfile та GenerationSeedConfig (обмеження вкладеності MaxDepth ≤ 16, фізичні інваріанти g > 0, заборона NaN). У разі невалідності повертає зашитий еталонний профіль. | Вхід: виклик через інтерфейс IConfigPort від Generation Orchestrator. Вихід: асинхронний запит на читання JSON до Sandboxed File Access; повернення незмінного (immutable) DTO профілю. |
+| **Fallback Template Provider** | C# / Read-Only Store | Постачає заздалегідь верифіковані резервні бінарні шаблони сегментів зі стикованим вектором входу для безперервності ігрового процесу при таймауті генерації (> 15 мс). | Вхід: виклик через інтерфейс IFallbackPort від Generation Orchestrator. Вихід: асинхронне читання бінарних шаблонів через Sandboxed File Access; повернення готового ReadOnlyMemory. |
+| **SLA Metrics & PII-Free Logger** | C# / Structured Logging, Regex Scrubber | Агрегує телеметрію продуктивності (час синтезу, бюджет кадру, частота Fallback) та системні помилки. Очищує записи від потенційного PII (шляхи ОС, імена користувачів, ідентифікатори хоста) перед збереженням. | Вхід: метрики SLA від Generation Orchestrator; події перехоплених винятків від Godot Bridge & Fault Boundary. Вихід: асинхронний запис знеособлених агрегованих логів через Sandboxed File Access. |
+| **Sandboxed File Access** | C# / System.IO, Path Canonicalizer | Єдина точка доступу до файлової системи. Валідує та канонізує шляхи, обмежуючи всі операції читання/запису виключно директоріями user:// та res://, блокуючи атаки Path Traversal. | Вхід: асинхронні запити Read/Write від Config Schema Validator, Fallback Template Provider та SLA Metrics & PII-Free Logger. Вихід: ізольовані Async File I/O операції до Локальної ФС. |
 
 #### Layer 3: Pure Domain Core (.NET 8.0, 0 залежностей від GodotSharp)
 
 | **Компонент** | **Технологічний стек** | **Роль та зона відповідальності** | **Протокол взаємодії та контракти** |
 | --- | --- | --- | --- |
-| **Core.Kinematics Engine** | C## / .NET 8.0, Fixed-Point Int64 (Q32.32) | Детермінований фізико-математичний рушій. Виконує інтегрування методом Semi-Implicit Euler (Δt = 1/120 с), будує області досяжності (Reachability Envelopes), часові вікна та граф ReachabilityGraph із механізмом Backtracking. | Вхід: виклик BuildReachabilityGraph(Seed, Profile) у фоновому Task від Generation Orchestrator; запит еталонної траєкторії від Core.DDA & Clamper. Вихід: детермінований об'єкт ReachabilityGraph або масив еталонних точок (In-Memory). |
-| **Core.PCG Synthesizer** | C## / .NET 8.0 (Pure Logic) | Синтезує двовимірну матрицю LevelGrid (100×50) на основі побудованого графа досяжності. Розміщує критичні перешкоди без перетину валідних траєкторій та розставляє чекпоінти відповідно до цільового коефіцієнта складності D. | Вхід: виклик Synthesize(ReachabilityGraph, SeedConfig) у фоновому Task від Generation Orchestrator. Вихід: чиста структура LevelGrid (In-Memory) назад у Generation Orchestrator для подальшого пакування. |
-| **Core.DDA & Clamper** | C## / .NET 8.0 (Pure Logic) | Обчислює середньоквадратичне відхилення фактичної траєкторії гравця від еталонної (TrajectoryRMSE) та лічильники компенсаторних механік. Адаптує GenerationSeedConfig для сегмента N + R із жорстким обмеженням доступності (Hard-Clamping: вікно реакції ≥ 150 мс, інтенсивність ≤ 5 дій/с). | Вхід: запит адаптованого SeedConfig від Generation Orchestrator. Вихід: читання SPSC Snapshot із Telemetry Ring Buffer; запит еталонної траєкторії у Core.Kinematics Engine; повернення клампованого GenerationSeedConfig. |
+| **Core.Kinematics Engine** | C# / .NET 8.0, Fixed-Point Int64 (Q32.32) | Детермінований фізико-математичний рушій. Виконує інтегрування методом Semi-Implicit Euler (Δt = 1/120 с), будує області досяжності (Reachability Envelopes), часові вікна та граф ReachabilityGraph із механізмом Backtracking. | Вхід: виклик BuildReachabilityGraph(Seed, Profile) у фоновому Task від Generation Orchestrator; запит еталонної траєкторії від Core.DDA & Clamper. Вихід: детермінований об'єкт ReachabilityGraph або масив еталонних точок (In-Memory). |
+| **Core.PCG Synthesizer** | C# / .NET 8.0 (Pure Logic) | Синтезує двовимірну матрицю LevelGrid (100×50) на основі побудованого графа досяжності. Розміщує критичні перешкоди без перетину валідних траєкторій та розставляє чекпоінти відповідно до цільового коефіцієнта складності D. | Вхід: виклик Synthesize(ReachabilityGraph, SeedConfig) у фоновому Task від Generation Orchestrator. Вихід: чиста структура LevelGrid (In-Memory) назад у Generation Orchestrator для подальшого пакування. |
+| **Core.DDA & Clamper** | C# / .NET 8.0 (Pure Logic) | Обчислює середньоквадратичне відхилення фактичної траєкторії гравця від еталонної (TrajectoryRMSE) та лічильники компенсаторних механік. Адаптує GenerationSeedConfig для сегмента N + R із жорстким обмеженням доступності (Hard-Clamping: вікно реакції ≥ 150 мс, інтенсивність ≤ 5 дій/с). | Вхід: запит адаптованого SeedConfig від Generation Orchestrator. Вихід: читання SPSC Snapshot із Telemetry Ring Buffer; запит еталонної траєкторії у Core.Kinematics Engine; повернення клампованого GenerationSeedConfig. |
 
 ## 2.3 Документування архітектурних рішень (Architecture Decision Records)
 
