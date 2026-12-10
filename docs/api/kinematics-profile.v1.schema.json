@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.internal.project/pcg-dda/kinematics-profile.v1.schema.json",
+  "title": "KinematicsAndDdaProfile",
+  "description": "Синхронізований контракт профілю кінематики (Q32.32, tiles) та кривих DDA (IF-01).",
+  "type": "object",
+  "required": ["profile_id", "contract_version", "kinematics", "dda_curve"],
+  "additionalProperties": false,
+  "properties": {
+    "profile_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Унікальний ідентифікатор профілю (RFC 4122)."
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+      "description": "Версія контракту за специфікацією SemVer 2.0.0."
+    },
+    "kinematics": {
+      "type": "object",
+      "required": [
+        "fixed_delta_hz",
+        "max_horizontal_velocity_q32",
+        "run_accel_q32",
+        "jump_impulse_q32",
+        "gravity_q32",
+        "static_friction_q32",
+        "kinetic_friction_q32",
+        "coyote_time_ticks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fixed_delta_hz": {
+          "type": "integer",
+          "enum": [60, 120, 240],
+          "description": "Фіксована частота фізичного кроку (Hz)."
+        },
+        "max_horizontal_velocity_q32": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Int64 Q32.32 (> 0), максимальна горизонтальна швидкість (tiles/s)."
+        },
+        "run_accel_q32": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Int64 Q32.32 (> 0), прискорення розгону (tiles/s^2)."
+        },
+        "jump_impulse_q32": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Int64 Q32.32 (> 0), початковий імпульс стрибка (tiles/s, Y-up)."
+        },
+        "gravity_q32": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "description": "Int64 Q32.32 (> 0), прискорення вільного падіння (tiles/s^2)."
+        },
+        "static_friction_q32": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "description": "Int64 Q32.32 (>= 0), статичне тертя."
+        },
+        "kinetic_friction_q32": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)$",
+          "description": "Int64 Q32.32 (0 <= k <= static_friction_q32), кінетичне тертя."
+        },
+        "coyote_time_ticks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120,
+          "description": "Вікно стрибка після сходу з платформи у фізичних тіках."
+        }
+      }
+    },
+    "dda_curve": {
+      "type": "object",
+      "required": [
+        "curve_id",
+        "min_reaction_window_ms",
+        "max_actions_per_sec",
+        "control_points"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "curve_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "min_reaction_window_ms": {
+          "type": "number",
+          "minimum": 150.0,
+          "description": "Hard-Clamp >= 150.0 ms (ACC-1)."
+        },
+        "max_actions_per_sec": {
+          "type": "number",
+          "exclusiveMinimum": 0.0,
+          "maximum": 5.0,
+          "description": "Hard-Clamp <= 5.0 (ACC-1)."
+        },
+        "control_points": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["difficulty_d", "hazard_density", "checkpoint_node_interval"],
+            "additionalProperties": false,
+            "properties": {
+              "difficulty_d": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "hazard_density": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "checkpoint_node_interval": { "type": "integer", "minimum": 1, "maximum": 65535 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
